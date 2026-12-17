@@ -1,0 +1,30 @@
+{
+  "visibility": {
+    "gorras": true,
+    "crocs": true,
+    "proximamente": true
+  },
+  "config": {
+    "whatsappNumber": "584228705614",
+    "whatsappMessage": "¡Hola! Phantom Club Store 🦇⚡\nMe gustaría confirmar mi pedido:\n\n",
+    "preorderMessage": "¡Hola! Phantom Club Store 🦇⚡\nMe interesa realizar una PREORDEN / RESERVA para el producto próximo:\n\n"
+  },
+  "products": [
+    {
+      "id": 1797477630051,
+      "name": "pedrito",
+      "category": "gorras",
+      "subfilter": "todas",
+      "priceUSD": 25,
+      "oldPriceUSD": 0,
+      "stock": 2,
+      "sizes": [
+        "Única"
+      ],
+      "badge": "Disponible",
+      "imageUrl": "",
+      "videoUrl": "",
+      "description": "la rompe rompe"
+    }
+  ]
+}
