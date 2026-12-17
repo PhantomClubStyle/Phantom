@@ -11,6 +11,22 @@
   },
   "products": [
     {
+      "id": 1797478026284,
+      "name": "Hola",
+      "category": "gorras",
+      "subfilter": "ofertas",
+      "priceUSD": 25,
+      "oldPriceUSD": 50,
+      "stock": 10,
+      "sizes": [
+        "Única"
+      ],
+      "badge": "Disponible",
+      "imageUrl": "",
+      "videoUrl": "https://phantomclubstyle.github.io/Phantom/videos/products/prod-1797478026284-1797478065513.mp4",
+      "description": "Descripción detallada del producto"
+    },
+    {
       "id": 1797477630051,
       "name": "pedrito",
       "category": "gorras",
