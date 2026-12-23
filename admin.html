@@ -97,10 +97,10 @@
                     <h3 id="stat-capital-stock" class="text-xl font-black text-sky-400 mt-1">0.00</h3>
                     <span class="text-[10px] text-phantom-500">USDT (Costo × Stock)</span>
                 </div>
-                <div class="glass-panel p-4 rounded-2xl cursor-pointer border-amber-500/30 hover:border-amber-400/60 transition-all" onclick="resetInvestment()">
-                    <p class="text-[10px] uppercase tracking-wider text-amber-300">Inversión Acumulada</p>
+                <div class="glass-panel p-4 rounded-2xl cursor-pointer border-amber-500/30 hover:border-amber-400/60 transition-all" onclick="resetInvestment()" title="Toca para ajustar o reiniciar el capital invertido">
+                    <p class="text-[10px] uppercase tracking-wider text-amber-300">Capital Invertido</p>
                     <h3 id="stat-inversion" class="text-xl font-black text-amber-400 mt-1">0.00</h3>
-                    <span class="text-[10px] text-phantom-400">Toca para reiniciar 🔄</span>
+                    <span class="text-[10px] text-phantom-400">No baja al vender</span>
                 </div>
                 <div class="glass-panel p-4 rounded-2xl">
                     <p class="text-[10px] uppercase tracking-wider text-phantom-400">Ganancia Neta Real</p>
@@ -232,7 +232,7 @@
             totalVentasReal: 0,
             gananciaTotalReal: 0,
             totalInversionReal: 0,
-            byProduct: {} // { [id]: { lastUsdtSale: 0, lastProfit: 0, salesCount: 0 } }
+            byProduct: {}
         };
 
         function saveLedger() {
@@ -379,6 +379,7 @@
                         <td class="p-3.5">
                             <div class="flex items-center gap-1.5">
                                 <button onclick="sellUnit(${idx})" ${stock <= 0 ? 'disabled' : ''} class="px-2.5 py-1.5 rounded-lg bg-amber-500 disabled:opacity-30 text-black font-extrabold text-[11px]">Vender</button>
+                                <button onclick="restockUnit(${idx})" class="px-2.5 py-1.5 rounded-lg bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 font-bold text-[11px]">+ Reponer</button>
                                 <button onclick="undoSale(${idx})" class="px-2.5 py-1.5 rounded-lg bg-rose-500/20 text-rose-300 border border-rose-500/30 font-bold text-[11px]">Deshacer</button>
                             </div>
                         </td>
@@ -399,7 +400,7 @@
             if (!p || p.stock <= 0) return;
 
             const meta = LEDGER.byProduct[p.id] || { lastUsdtSale: 0, lastProfit: 0, salesCount: 0 };
-            const suggested = (Number(p.priceUSD) * (BCV_RATE / Math.max(BCV_RATE, 1))).toFixed(2);
+            const suggested = Number(p.priceUSD || 0).toFixed(2);
             const raw = prompt(`¿Cuántos USDT compraste con la venta de "${p.name}"?`, meta.lastUsdtSale > 0 ? meta.lastUsdtSale : suggested);
             if (raw === null) return;
 
@@ -426,6 +427,36 @@
             showToast(`Venta registrada (${profit >= 0 ? '+' : ''}${profit.toFixed(2)} USDT). Recuerda sincronizar.`);
         }
 
+        function restockUnit(idx) {
+            const p = DATA.products[idx];
+            if (!p) return;
+
+            const qtyRaw = prompt(`¿Cuántas unidades nuevas entran de "${p.name}"?`, "1");
+            if (qtyRaw === null) return;
+            const qty = parseInt(qtyRaw, 10);
+            if (Number.isNaN(qty) || qty <= 0) {
+                alert('Ingresa una cantidad válida mayor a 0.');
+                return;
+            }
+
+            const costRaw = prompt(`¿Costo unitario en USDT para estas ${qty} unidades?`, Number(p.costUSDT || 0).toFixed(2));
+            if (costRaw === null) return;
+            const unitCost = parseFloat(costRaw);
+            if (Number.isNaN(unitCost) || unitCost < 0) {
+                alert('Ingresa un costo válido en USDT.');
+                return;
+            }
+
+            p.stock = (parseInt(p.stock, 10) || 0) + qty;
+            p.costUSDT = unitCost;
+            LEDGER.totalInversionReal = Number(LEDGER.totalInversionReal || 0) + (qty * unitCost);
+
+            saveLedger();
+            renderInventory();
+            renderAdminProducts();
+            showToast(`+${qty} unidades añadidas (+${(qty * unitCost).toFixed(2)} USDT a Capital Invertido).`);
+        }
+
         function undoSale(idx) {
             const p = DATA.products[idx];
             if (!p) return;
@@ -447,11 +478,17 @@
         }
 
         function resetInvestment() {
-            if (confirm('¿Reiniciar la Inversión Acumulada a 0.00 USDT?')) {
-                LEDGER.totalInversionReal = 0;
-                saveLedger();
-                renderInventory();
+            const raw = prompt('Ingresa el nuevo monto de Capital Invertido en USDT (o 0 para reiniciar):', Number(LEDGER.totalInversionReal || 0).toFixed(2));
+            if (raw === null) return;
+            const val = parseFloat(raw);
+            if (Number.isNaN(val) || val < 0) {
+                alert('Ingresa un monto válido.');
+                return;
             }
+            LEDGER.totalInversionReal = val;
+            saveLedger();
+            renderInventory();
+            showToast('Capital Invertido actualizado.');
         }
 
         function exportBackup() {
@@ -649,21 +686,29 @@
         }
 
         function addProduct() {
-            const stock = 1;
-            const cost = 0;
+            const stockRaw = prompt("¿Cuántas unidades iniciales vas a ingresar?", "1");
+            if (stockRaw === null) return;
+            const stock = Math.max(0, parseInt(stockRaw, 10) || 0);
+
+            const costRaw = prompt("¿Cuál es el costo unitario en USDT?", "0");
+            if (costRaw === null) return;
+            const cost = Math.max(0, parseFloat(costRaw) || 0);
+
             DATA.products.unshift({
                 id: Date.now(), name: "Nuevo Producto", category: "gorras", subfilter: "todas",
                 priceUSD: 25, oldPriceUSD: 0, costUSDT: cost, stock, sizes: ["Única"],
                 badge: "Disponible", imageUrl: "", videoUrl: "", description: ""
             });
-            LEDGER.totalInversionReal += cost * stock;
+
+            LEDGER.totalInversionReal = Number(LEDGER.totalInversionReal || 0) + (cost * stock);
             saveLedger();
             renderAdminProducts();
             renderInventory();
+            showToast(`Producto añadido (+${(cost * stock).toFixed(2)} USDT a Capital Invertido).`);
         }
 
         function deleteProduct(idx) {
-            if (confirm('¿Eliminar este producto?')) {
+            if (confirm('¿Eliminar este producto? (Tu Capital Invertido no bajará)')) {
                 DATA.products.splice(idx, 1);
                 renderAdminProducts();
                 renderInventory();
