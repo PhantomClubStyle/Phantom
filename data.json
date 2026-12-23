@@ -11,13 +11,30 @@
   },
   "products": [
     {
+      "id": 1798006970969,
+      "name": "prueba",
+      "category": "gorras",
+      "subfilter": "todas",
+      "priceUSD": 50,
+      "oldPriceUSD": 0,
+      "costUSDT": 20,
+      "stock": 1,
+      "sizes": [
+        "Única"
+      ],
+      "badge": "Disponible",
+      "imageUrl": "",
+      "videoUrl": "",
+      "description": "prueba 1"
+    },
+    {
       "id": 1798005707483,
       "name": "Huelehuele",
       "category": "crocs",
       "subfilter": "todas",
       "priceUSD": 85,
       "oldPriceUSD": 0,
-      "stock": 16,
+      "stock": 15,
       "sizes": [
         "34",
         "35",
@@ -27,7 +44,8 @@
       "badge": "Disponible",
       "imageUrl": "",
       "videoUrl": "https://phantomclubstyle.github.io/Phantom/videos/products/prod-1798005707483-1798005749280.mp4",
-      "description": "Billi billete"
+      "description": "Billi billete",
+      "costUSDT": 0
     },
     {
       "id": 1797478026284,
@@ -43,7 +61,8 @@
       "badge": "Disponible",
       "imageUrl": "https://phantomclubstyle.github.io/Phantom/images/products/prod-1797478026284-1797562850800.png",
       "videoUrl": "https://phantomclubstyle.github.io/Phantom/videos/products/prod-1797478026284-1797478065513.mp4",
-      "description": "Descripción detallada del producto"
+      "description": "Descripción detallada del producto",
+      "costUSDT": 0
     },
     {
       "id": 1797477630051,
@@ -59,7 +78,8 @@
       "badge": "Disponible",
       "imageUrl": "https://phantomclubstyle.github.io/Phantom/images/products/prod-1797477630051-1797562826689.jpeg",
       "videoUrl": "https://phantomclubstyle.github.io/Phantom/videos/products/prod-1797477630051-1797562981743.mov",
-      "description": "la rompe rompe"
+      "description": "la rompe rompe",
+      "costUSDT": 0
     }
   ]
 }
