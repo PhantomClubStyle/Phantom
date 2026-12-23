@@ -11,6 +11,25 @@
   },
   "products": [
     {
+      "id": 1798005707483,
+      "name": "Huelehuele",
+      "category": "crocs",
+      "subfilter": "todas",
+      "priceUSD": 85,
+      "oldPriceUSD": 0,
+      "stock": 16,
+      "sizes": [
+        "34",
+        "35",
+        "36",
+        "37"
+      ],
+      "badge": "Disponible",
+      "imageUrl": "",
+      "videoUrl": "https://phantomclubstyle.github.io/Phantom/videos/products/prod-1798005707483-1798005749280.mp4",
+      "description": "Billi billete"
+    },
+    {
       "id": 1797478026284,
       "name": "Hola",
       "category": "gorras",
