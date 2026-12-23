@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Admin Panel - PHANTOM CLUB</title>
+    <title>Admin & Inventario - PHANTOM CLUB</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
@@ -12,8 +12,8 @@
                 extend: {
                     colors: {
                         phantom: {
-                            950: '#09090b', 900: '#121215', 800: '#18181b',
-                            700: '#27272a', 600: '#3f3f46', 500: '#52525b',
+                            950: '#050506', 900: '#0d0d0f', 800: '#161619',
+                            700: '#232327', 600: '#35353a', 500: '#52525b',
                             400: '#a1a1aa', 300: '#d4d4d8', 200: '#e4e4e7', 100: '#f4f4f5'
                         }
                     },
@@ -25,135 +25,179 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
     <script src="https://unpkg.com/lucide@latest"></script>
     <style>
-        body { font-family: 'Inter', sans-serif; background-color: #09090b; color: #f4f4f5; -webkit-font-smoothing: antialiased; }
-        .glass-panel { background: rgba(18, 18, 21, 0.75); backdrop-filter: blur(25px); border: 1px solid rgba(255, 255, 255, 0.08); box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.7); }
-        .glow-white { box-shadow: 0 0 30px -5px rgba(255, 255, 255, 0.1); }
-        .input-dark { background-color: rgba(9, 9, 11, 0.9); border: 1px solid rgba(255, 255, 255, 0.1); color: #ffffff; transition: all 0.2s ease; }
-        .input-dark:focus { border-color: rgba(255, 255, 255, 0.4); outline: none; box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.1); }
+        body { font-family: 'Inter', sans-serif; background-color: #050506; color: #f4f4f5; -webkit-font-smoothing: antialiased; }
+        .glass-panel { background: rgba(13, 13, 15, 0.82); backdrop-filter: blur(22px); border: 1px solid rgba(255, 255, 255, 0.08); box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.75); }
+        .input-dark { background-color: rgba(5, 5, 6, 0.9); border: 1px solid rgba(255, 255, 255, 0.1); color: #ffffff; transition: all 0.2s ease; }
+        .input-dark:focus { border-color: rgba(255, 255, 255, 0.45); outline: none; box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.08); }
+        .tab-active { background: #ffffff; color: #000000; font-weight: 800; }
+        .tab-idle { background: rgba(22, 22, 25, 0.8); color: #a1a1aa; border: 1px solid rgba(255, 255, 255, 0.08); }
     </style>
 </head>
-<body class="bg-phantom-950 text-phantom-100 min-h-screen p-4 sm:p-8 pb-32">
+<body class="bg-phantom-950 text-phantom-100 min-h-screen p-3 sm:p-6 pb-28">
 
+    <!-- LOGIN -->
     <div id="login-screen" class="fixed inset-0 z-50 bg-phantom-950 flex items-center justify-center p-4">
-        <div class="glass-panel p-8 rounded-3xl max-w-md w-full space-y-6 text-center border border-white/10">
-            <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-white/20 to-phantom-900 border border-white/30 flex items-center justify-center glow-white mx-auto">
-                <svg class="w-7 h-7 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 2C8 2 5 5 5 9v8a3 3 0 003 3h8a3 3 0 003-3V9c0-4-3-7-7-7z"/>
-                    <circle cx="9" cy="10" r="1.5" fill="currentColor"/>
-                    <circle cx="15" cy="10" r="1.5" fill="currentColor"/>
-                    <path stroke-linecap="round" d="M10 15h4"/>
-                </svg>
+        <div class="glass-panel p-8 rounded-3xl max-w-md w-full space-y-6 text-center">
+            <div class="w-14 h-14 rounded-2xl bg-phantom-800 border border-white/20 flex items-center justify-center mx-auto">
+                <span class="font-black text-xl tracking-widest">P</span>
             </div>
             <div>
                 <h2 class="text-lg font-black tracking-widest text-white uppercase">PHANTOM CLUB</h2>
-                <p class="text-xs text-phantom-400 mt-1">Ingresa la contraseña de administración</p>
+                <p class="text-xs text-phantom-400 mt-1">Panel unificado de administración e inventario</p>
             </div>
-            <div class="space-y-4">
+            <div class="space-y-3">
                 <input type="password" id="login-password" placeholder="Contraseña..." class="w-full input-dark text-sm p-3.5 rounded-xl text-center tracking-widest" onkeydown="if(event.key === 'Enter') checkPassword()">
-                <button onclick="checkPassword()" class="w-full py-3.5 rounded-xl bg-white hover:bg-phantom-200 text-black font-extrabold text-xs tracking-wider uppercase transition-all">Entrar al Panel</button>
+                <button onclick="checkPassword()" class="w-full py-3.5 rounded-xl bg-white hover:bg-phantom-200 text-black font-extrabold text-xs tracking-wider uppercase transition-all">Entrar</button>
             </div>
         </div>
     </div>
 
-    <div id="admin-content" class="max-w-3xl mx-auto space-y-6 hidden">
-        <header class="flex items-center justify-between glass-panel p-5 sm:p-6 rounded-3xl">
-            <div class="flex items-center gap-3.5">
-                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-white/20 to-phantom-900 border border-white/30 flex items-center justify-center glow-white shrink-0">
-                    <span class="font-black text-sm">P</span>
-                </div>
+    <!-- APP -->
+    <div id="admin-content" class="max-w-4xl mx-auto space-y-5 hidden">
+        <header class="glass-panel p-4 sm:p-5 rounded-3xl flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-phantom-800 border border-white/20 flex items-center justify-center font-black text-sm">P</div>
                 <div>
-                    <h1 class="text-base sm:text-lg font-black tracking-widest text-white uppercase leading-none">PHANTOM CLUB</h1>
-                    <span class="text-[10px] sm:text-xs font-bold tracking-[0.2em] text-phantom-400 uppercase block mt-1">PANEL DE ADMINISTRACIÓN</span>
+                    <h1 class="text-sm sm:text-base font-black tracking-[0.2em] uppercase leading-none">PHANTOM CLUB</h1>
+                    <span class="text-[10px] text-phantom-400 uppercase tracking-widest block mt-1">BCV: <strong id="admin-bcv-rate" class="text-emerald-400">Bs. --</strong></span>
                 </div>
             </div>
             <div class="flex items-center gap-2">
-                <a href="index.html" target="_blank" class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white hover:text-black text-white text-xs font-bold transition-all border border-white/20 flex items-center gap-1.5">
-                    <i data-lucide="external-link" class="w-3.5 h-3.5"></i><span>Ver Tienda</span>
+                <a href="index.html" target="_blank" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white hover:text-black text-xs font-bold border border-white/15 flex items-center gap-1.5 transition-all">
+                    <i data-lucide="external-link" class="w-3.5 h-3.5"></i><span>Tienda</span>
                 </a>
-                <button onclick="logout()" class="p-2.5 rounded-xl bg-rose-500/10 hover:bg-rose-500 text-rose-400 hover:text-white transition-all border border-rose-500/20" title="Cerrar Sesión">
+                <button onclick="logout()" class="p-2 rounded-xl bg-rose-500/10 hover:bg-rose-500 text-rose-400 hover:text-white border border-rose-500/20 transition-all" title="Cerrar sesión">
                     <i data-lucide="log-out" class="w-4 h-4"></i>
                 </button>
             </div>
         </header>
 
-        <section class="glass-panel p-6 rounded-3xl space-y-5">
-            <div class="flex items-center justify-between pb-3 border-b border-white/10">
-                <div class="flex items-center gap-2">
-                    <div class="p-2 rounded-xl bg-white/10 text-white"><i data-lucide="message-square-text" class="w-4 h-4"></i></div>
-                    <h2 class="text-sm font-bold text-white uppercase tracking-wider">Ajustes de WhatsApp</h2>
-                </div>
-                <button onclick="saveWhatsAppConfig()" class="px-3.5 py-2 bg-emerald-500 hover:bg-emerald-400 text-black font-bold text-xs rounded-xl transition-all flex items-center gap-1.5">
-                    <i data-lucide="check-circle" class="w-3.5 h-3.5"></i><span>Guardar WhatsApp</span>
-                </button>
-            </div>
-            <div class="space-y-4">
-                <div>
-                    <label class="block text-xs font-semibold text-phantom-400 mb-1.5">Número de WhatsApp:</label>
-                    <input type="text" id="whatsapp-number" class="w-full input-dark text-sm p-3.5 rounded-xl">
-                </div>
-                <div>
-                    <label class="block text-xs font-semibold text-phantom-400 mb-1.5">Mensaje predeterminado de Compra:</label>
-                    <textarea id="whatsapp-message" rows="2" class="w-full input-dark text-sm p-3.5 rounded-xl"></textarea>
-                </div>
-                <div>
-                    <label class="block text-xs font-semibold text-phantom-400 mb-1.5">Mensaje predeterminado de Preorden:</label>
-                    <textarea id="preorder-message" rows="2" class="w-full input-dark text-sm p-3.5 rounded-xl"></textarea>
-                </div>
-            </div>
-        </section>
-
-        <section class="glass-panel p-6 rounded-3xl space-y-4">
-            <div class="flex items-center justify-between pb-3 border-b border-white/10">
-                <div class="flex items-center gap-2">
-                    <div class="p-2 rounded-xl bg-white/10 text-white"><i data-lucide="eye" class="w-4 h-4"></i></div>
-                    <h2 class="text-sm font-bold text-white uppercase tracking-wider">Visibilidad de Secciones</h2>
-                </div>
-                <button onclick="saveVisibilityConfig()" class="px-3.5 py-2 bg-emerald-500 hover:bg-emerald-400 text-black font-bold text-xs rounded-xl transition-all flex items-center gap-1.5">
-                    <i data-lucide="check-circle" class="w-3.5 h-3.5"></i><span>Guardar Visibilidad</span>
-                </button>
-            </div>
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                <label class="flex items-center justify-between p-4 rounded-2xl bg-phantom-900/90 border border-white/10 cursor-pointer">
-                    <span class="text-xs font-bold text-white">Gorras</span>
-                    <input type="checkbox" id="toggle-gorras" class="w-5 h-5 accent-white rounded cursor-pointer">
-                </label>
-                <label class="flex items-center justify-between p-4 rounded-2xl bg-phantom-900/90 border border-white/10 cursor-pointer">
-                    <span class="text-xs font-bold text-white">Crocs</span>
-                    <input type="checkbox" id="toggle-crocs" class="w-5 h-5 accent-white rounded cursor-pointer">
-                </label>
-                <label class="flex items-center justify-between p-4 rounded-2xl bg-phantom-900/90 border border-white/10 cursor-pointer">
-                    <span class="text-xs font-bold text-white">Próximamente</span>
-                    <input type="checkbox" id="toggle-proximamente" class="w-5 h-5 accent-white rounded cursor-pointer">
-                </label>
-            </div>
-        </section>
-
-        <section class="glass-panel p-6 rounded-3xl space-y-5">
-            <div class="flex items-center justify-between pb-3 border-b border-white/10">
-                <div class="flex items-center gap-2">
-                    <div class="p-2 rounded-xl bg-white/10 text-white"><i data-lucide="package" class="w-4 h-4"></i></div>
-                    <h2 class="text-sm font-bold text-white uppercase tracking-wider">Catálogo de Productos</h2>
-                </div>
-                <button onclick="addProduct()" class="px-4 py-2 rounded-xl bg-white text-black text-xs font-extrabold hover:bg-phantom-200 transition-all flex items-center gap-1.5">
-                    <i data-lucide="plus" class="w-3.5 h-3.5"></i><span>Añadir Producto</span>
-                </button>
-            </div>
-
-            <div id="admin-products-list" class="space-y-4"></div>
-
-            <button id="save-all-btn" onclick="saveAllProducts()" class="w-full py-4 rounded-2xl bg-white hover:bg-phantom-200 text-black font-black text-xs uppercase tracking-widest transition-all flex items-center justify-center gap-2">
-                <i data-lucide="cloud-upload" class="w-4 h-4"></i><span>Guardar Todo el Catálogo en GitHub</span>
+        <!-- NAVEGACIÓN -->
+        <nav class="grid grid-cols-3 gap-2 glass-panel p-2 rounded-2xl">
+            <button id="tab-btn-inventory" onclick="switchTab('inventory')" class="tab-active py-2.5 rounded-xl text-xs uppercase tracking-wider flex items-center justify-center gap-1.5 transition-all">
+                <i data-lucide="bar-chart-3" class="w-3.5 h-3.5"></i><span>Inventario</span>
             </button>
+            <button id="tab-btn-catalog" onclick="switchTab('catalog')" class="tab-idle py-2.5 rounded-xl text-xs uppercase tracking-wider flex items-center justify-center gap-1.5 transition-all">
+                <i data-lucide="package" class="w-3.5 h-3.5"></i><span>Catálogo</span>
+            </button>
+            <button id="tab-btn-settings" onclick="switchTab('settings')" class="tab-idle py-2.5 rounded-xl text-xs uppercase tracking-wider flex items-center justify-center gap-1.5 transition-all">
+                <i data-lucide="sliders" class="w-3.5 h-3.5"></i><span>Ajustes</span>
+            </button>
+        </nav>
+
+        <!-- TAB 1: INVENTARIO & FINANZAS -->
+        <section id="tab-inventory" class="space-y-4">
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                <div class="glass-panel p-4 rounded-2xl">
+                    <p class="text-[10px] uppercase tracking-wider text-phantom-400">En Stock (Catálogo)</p>
+                    <h3 id="stat-stock" class="text-xl font-black text-white mt-1">0</h3>
+                </div>
+                <div class="glass-panel p-4 rounded-2xl">
+                    <p class="text-[10px] uppercase tracking-wider text-phantom-400">Capital en Stock</p>
+                    <h3 id="stat-capital-stock" class="text-xl font-black text-sky-400 mt-1">0.00</h3>
+                    <span class="text-[10px] text-phantom-500">USDT (Costo × Stock)</span>
+                </div>
+                <div class="glass-panel p-4 rounded-2xl cursor-pointer border-amber-500/30 hover:border-amber-400/60 transition-all" onclick="resetInvestment()">
+                    <p class="text-[10px] uppercase tracking-wider text-amber-300">Inversión Acumulada</p>
+                    <h3 id="stat-inversion" class="text-xl font-black text-amber-400 mt-1">0.00</h3>
+                    <span class="text-[10px] text-phantom-400">Toca para reiniciar 🔄</span>
+                </div>
+                <div class="glass-panel p-4 rounded-2xl">
+                    <p class="text-[10px] uppercase tracking-wider text-phantom-400">Ganancia Neta Real</p>
+                    <h3 id="stat-profit" class="text-xl font-black text-emerald-400 mt-1">0.00</h3>
+                    <span id="stat-sales-usdt" class="text-[10px] text-phantom-500">Ventas: 0.00 USDT</span>
+                </div>
+            </div>
+
+            <div class="glass-panel p-4 rounded-2xl flex flex-wrap items-center justify-between gap-2 text-xs">
+                <div class="text-phantom-300">
+                    Valor estimado en vitrina: <strong id="stat-retail-ves" class="text-white">Bs. 0.00</strong>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button onclick="exportBackup()" class="px-3 py-2 rounded-xl bg-sky-500/15 text-sky-300 border border-sky-500/30 font-bold hover:bg-sky-500 hover:text-black transition-all">Exportar JSON</button>
+                    <button onclick="document.getElementById('import-ledger').click()" class="px-3 py-2 rounded-xl bg-violet-500/15 text-violet-300 border border-violet-500/30 font-bold hover:bg-violet-500 hover:text-white transition-all">Importar JSON</button>
+                    <input type="file" id="import-ledger" accept=".json" class="hidden" onchange="importBackup(event)">
+                </div>
+            </div>
+
+            <div class="glass-panel rounded-3xl overflow-hidden">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-xs text-left">
+                        <thead class="bg-phantom-800/90 text-phantom-300 uppercase text-[10px] tracking-wider">
+                            <tr>
+                                <th class="p-3.5">Stock</th>
+                                <th class="p-3.5">Producto</th>
+                                <th class="p-3.5">Costo USDT</th>
+                                <th class="p-3.5">Publicado</th>
+                                <th class="p-3.5">Últ. USDT Venta</th>
+                                <th class="p-3.5">Ganancia</th>
+                                <th class="p-3.5">Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="inventory-tbody" class="divide-y divide-white/5"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <button onclick="saveAllToGitHub('Sync inventory sales & stock')" class="w-full py-3.5 rounded-2xl bg-white hover:bg-phantom-200 text-black font-black text-xs uppercase tracking-widest transition-all">
+                Sincronizar Stock con GitHub (data.json)
+            </button>
+        </section>
+
+        <!-- TAB 2: CATÁLOGO -->
+        <section id="tab-catalog" class="glass-panel p-5 sm:p-6 rounded-3xl space-y-5 hidden">
+            <div class="flex items-center justify-between pb-3 border-b border-white/10">
+                <h2 class="text-sm font-bold uppercase tracking-wider">Productos del Catálogo</h2>
+                <button onclick="addProduct()" class="px-4 py-2 rounded-xl bg-white text-black text-xs font-extrabold hover:bg-phantom-200 flex items-center gap-1.5">
+                    <i data-lucide="plus" class="w-3.5 h-3.5"></i><span>Añadir</span>
+                </button>
+            </div>
+            <div id="admin-products-list" class="space-y-4"></div>
+            <button id="save-all-btn" onclick="saveAllToGitHub('Update Products Catalog')" class="w-full py-4 rounded-2xl bg-white hover:bg-phantom-200 text-black font-black text-xs uppercase tracking-widest transition-all">
+                Guardar Todo el Catálogo en GitHub
+            </button>
+        </section>
+
+        <!-- TAB 3: AJUSTES -->
+        <section id="tab-settings" class="space-y-5 hidden">
+            <div class="glass-panel p-6 rounded-3xl space-y-4">
+                <div class="flex items-center justify-between pb-3 border-b border-white/10">
+                    <h2 class="text-sm font-bold uppercase tracking-wider">WhatsApp</h2>
+                    <button onclick="saveWhatsAppConfig()" class="px-3.5 py-2 bg-emerald-400 text-black font-bold text-xs rounded-xl">Guardar</button>
+                </div>
+                <input type="text" id="whatsapp-number" placeholder="Número WhatsApp" class="w-full input-dark text-sm p-3 rounded-xl">
+                <textarea id="whatsapp-message" rows="2" placeholder="Mensaje compra" class="w-full input-dark text-sm p-3 rounded-xl"></textarea>
+                <textarea id="preorder-message" rows="2" placeholder="Mensaje preorden" class="w-full input-dark text-sm p-3 rounded-xl"></textarea>
+            </div>
+
+            <div class="glass-panel p-6 rounded-3xl space-y-4">
+                <div class="flex items-center justify-between pb-3 border-b border-white/10">
+                    <h2 class="text-sm font-bold uppercase tracking-wider">Visibilidad de Secciones</h2>
+                    <button onclick="saveVisibilityConfig()" class="px-3.5 py-2 bg-emerald-400 text-black font-bold text-xs rounded-xl">Guardar</button>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <label class="flex items-center justify-between p-4 rounded-2xl bg-phantom-900 border border-white/10 cursor-pointer">
+                        <span class="text-xs font-bold">Gorras</span>
+                        <input type="checkbox" id="toggle-gorras" class="w-5 h-5 accent-white">
+                    </label>
+                    <label class="flex items-center justify-between p-4 rounded-2xl bg-phantom-900 border border-white/10 cursor-pointer">
+                        <span class="text-xs font-bold">Crocs</span>
+                        <input type="checkbox" id="toggle-crocs" class="w-5 h-5 accent-white">
+                    </label>
+                    <label class="flex items-center justify-between p-4 rounded-2xl bg-phantom-900 border border-white/10 cursor-pointer">
+                        <span class="text-xs font-bold">Próximamente</span>
+                        <input type="checkbox" id="toggle-proximamente" class="w-5 h-5 accent-white">
+                    </label>
+                </div>
+            </div>
         </section>
     </div>
 
+    <!-- TOAST -->
     <div id="status-toast" class="fixed bottom-6 right-6 z-50 transform translate-y-20 opacity-0 transition-all duration-200 pointer-events-none">
         <div class="bg-phantom-900 border border-white/20 text-white px-5 py-3.5 rounded-2xl shadow-2xl flex items-center gap-3">
-            <div class="w-8 h-8 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center border border-emerald-500/30"><i data-lucide="check" class="w-4 h-4"></i></div>
-            <div>
-                <h4 class="text-[10px] font-black uppercase tracking-widest text-phantom-400">GITHUB SYNC</h4>
-                <p id="toast-status-msg" class="text-xs font-semibold text-white">Guardado correctamente</p>
-            </div>
+            <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i>
+            <span id="toast-status-msg" class="text-xs font-semibold">Listo</span>
         </div>
     </div>
 
@@ -168,12 +212,12 @@
         const _tkA = "github_pat_11CK7NH2Y0ULaDyAXrWvHo_";
         const _tkB = "B4mdfbcwDiWzFWhvNes99NM3h5mSTgV1y";
         const _tkC = "Wn16Rt10V0ERHPUNSNHs2M3DMq";
+        const getAuthToken = () => _tkA + _tkB + _tkC;
 
-        function getAuthToken() {
-            return _tkA + _tkB + _tkC;
-        }
-
+        const LEDGER_KEY = "phantom_inv_ledger_v1";
+        let BCV_RATE = 881.07;
         let fileSHA = "";
+
         let DATA = {
             visibility: { gorras: true, crocs: true, proximamente: true },
             config: {
@@ -184,16 +228,23 @@
             products: []
         };
 
+        let LEDGER = JSON.parse(localStorage.getItem(LEDGER_KEY) || "null") || {
+            totalVentasReal: 0,
+            gananciaTotalReal: 0,
+            totalInversionReal: 0,
+            byProduct: {} // { [id]: { lastUsdtSale: 0, lastProfit: 0, salesCount: 0 } }
+        };
+
+        function saveLedger() {
+            localStorage.setItem(LEDGER_KEY, JSON.stringify(LEDGER));
+        }
+
         function checkPassword() {
-            const pass = document.getElementById('login-password').value.trim();
-            if (pass === ADMIN_PASS) {
+            if (document.getElementById('login-password').value.trim() === ADMIN_PASS) {
                 localStorage.setItem('phantom_admin_logged', 'true');
-                document.getElementById('login-screen').classList.add('hidden');
-                document.getElementById('admin-content').classList.remove('hidden');
-                loadAdminData();
+                bootAdmin();
             } else {
                 alert('Contraseña incorrecta.');
-                document.getElementById('login-password').value = '';
             }
         }
 
@@ -202,13 +253,42 @@
             location.reload();
         }
 
+        function switchTab(tab) {
+            ['inventory', 'catalog', 'settings'].forEach(t => {
+                document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== tab);
+                const btn = document.getElementById(`tab-btn-${t}`);
+                btn.className = (t === tab)
+                    ? "tab-active py-2.5 rounded-xl text-xs uppercase tracking-wider flex items-center justify-center gap-1.5 transition-all"
+                    : "tab-idle py-2.5 rounded-xl text-xs uppercase tracking-wider flex items-center justify-center gap-1.5 transition-all";
+            });
+            lucide.createIcons();
+        }
+
         document.addEventListener('DOMContentLoaded', () => {
-            if (localStorage.getItem('phantom_admin_logged') === 'true') {
-                document.getElementById('login-screen').classList.add('hidden');
-                document.getElementById('admin-content').classList.remove('hidden');
-                loadAdminData();
-            }
+            if (localStorage.getItem('phantom_admin_logged') === 'true') bootAdmin();
         });
+
+        async function bootAdmin() {
+            document.getElementById('login-screen').classList.add('hidden');
+            document.getElementById('admin-content').classList.remove('hidden');
+            await Promise.all([fetchBCVRate(), loadAdminData()]);
+            lucide.createIcons();
+        }
+
+        async function fetchBCVRate() {
+            const saved = JSON.parse(localStorage.getItem('phantom_last_bcv') || 'null');
+            if (saved && Number(saved.rate) > 0) BCV_RATE = Number(saved.rate);
+            try {
+                const res = await fetch('https://ve.dolarapi.com/v1/dolares/oficial', { cache: 'no-store' });
+                if (res.ok) {
+                    const d = await res.json();
+                    const v = parseFloat(d?.promedio ?? d?.venta ?? d?.compra);
+                    if (Number.isFinite(v) && v > 0) BCV_RATE = v;
+                }
+            } catch (_) {}
+            document.getElementById('admin-bcv-rate').textContent = `Bs. ${BCV_RATE.toFixed(2)}`;
+            renderInventory();
+        }
 
         async function fetchCurrentFileSHA() {
             const res = await fetch(`https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/contents/${FILE_PATH}?t=${Date.now()}`, {
@@ -226,9 +306,8 @@
             try {
                 const jsonRes = await fetchCurrentFileSHA();
                 if (jsonRes && jsonRes.content) {
-                    const contentDecoded = decodeURIComponent(escape(atob(jsonRes.content.replace(/\n/g, ''))));
-                    const parsed = JSON.parse(contentDecoded);
-
+                    const decoded = decodeURIComponent(escape(atob(jsonRes.content.replace(/\n/g, ''))));
+                    const parsed = JSON.parse(decoded);
                     if (Array.isArray(parsed)) {
                         DATA.products = parsed;
                     } else {
@@ -238,32 +317,179 @@
                     }
                 }
             } catch (e) {
-                console.error("Error al cargar datos desde GitHub API", e);
+                console.error(e);
             }
 
             DATA.products = DATA.products.map((p, i) => ({
                 ...p,
                 id: p.id || (Date.now() + i),
-                priceUSD: Number.isFinite(Number(p.priceUSD)) ? Number(p.priceUSD) : 0,
-                oldPriceUSD: Number.isFinite(Number(p.oldPriceUSD)) ? Number(p.oldPriceUSD) : 0,
-                stock: Number.isFinite(parseInt(p.stock, 10)) ? parseInt(p.stock, 10) : 0
+                priceUSD: Number(p.priceUSD) || 0,
+                oldPriceUSD: Number(p.oldPriceUSD) || 0,
+                costUSDT: Number(p.costUSDT) || 0,
+                stock: parseInt(p.stock, 10) || 0
             }));
 
             document.getElementById('toggle-gorras').checked = DATA.visibility.gorras !== false;
             document.getElementById('toggle-crocs').checked = DATA.visibility.crocs !== false;
             document.getElementById('toggle-proximamente').checked = DATA.visibility.proximamente !== false;
-            document.getElementById('whatsapp-number').value = DATA.config.whatsappNumber || "584228705614";
+            document.getElementById('whatsapp-number').value = DATA.config.whatsappNumber || "";
             document.getElementById('whatsapp-message').value = DATA.config.whatsappMessage || "";
             document.getElementById('preorder-message').value = DATA.config.preorderMessage || "";
 
             renderAdminProducts();
-            lucide.createIcons();
+            renderInventory();
+        }
+
+        function renderInventory() {
+            const tbody = document.getElementById('inventory-tbody');
+            if (!tbody) return;
+
+            let totalStock = 0;
+            let capitalStockUSDT = 0;
+            let retailUSD = 0;
+
+            tbody.innerHTML = DATA.products.map((p, idx) => {
+                const stock = Math.max(0, parseInt(p.stock, 10) || 0);
+                const cost = Math.max(0, Number(p.costUSDT) || 0);
+                const price = Math.max(0, Number(p.priceUSD) || 0);
+                const meta = LEDGER.byProduct[p.id] || { lastUsdtSale: 0, lastProfit: 0, salesCount: 0 };
+
+                if (p.category !== 'proximamente') {
+                    totalStock += stock;
+                    capitalStockUSDT += cost * stock;
+                    retailUSD += price * stock;
+                }
+
+                return `
+                    <tr class="hover:bg-white/[0.02]">
+                        <td class="p-3.5 font-black text-white">${stock}</td>
+                        <td class="p-3.5">
+                            <div class="font-bold text-white">${p.name || 'Sin nombre'}</div>
+                            <div class="text-[10px] text-phantom-500 uppercase">${p.category || 'gorras'}</div>
+                        </td>
+                        <td class="p-3.5 text-sky-300 font-semibold">${cost.toFixed(2)}</td>
+                        <td class="p-3.5">
+                            <div class="font-bold text-white">$${price.toFixed(2)}</div>
+                            <div class="text-[10px] text-phantom-400">Bs. ${(price * BCV_RATE).toFixed(2)}</div>
+                        </td>
+                        <td class="p-3.5 text-phantom-300">${Number(meta.lastUsdtSale || 0).toFixed(2)}</td>
+                        <td class="p-3.5 font-bold ${Number(meta.lastProfit || 0) >= 0 ? 'text-emerald-400' : 'text-rose-400'}">
+                            ${meta.salesCount > 0 ? (meta.lastProfit >= 0 ? '+' : '') + Number(meta.lastProfit).toFixed(2) : '0.00'}
+                        </td>
+                        <td class="p-3.5">
+                            <div class="flex items-center gap-1.5">
+                                <button onclick="sellUnit(${idx})" ${stock <= 0 ? 'disabled' : ''} class="px-2.5 py-1.5 rounded-lg bg-amber-500 disabled:opacity-30 text-black font-extrabold text-[11px]">Vender</button>
+                                <button onclick="undoSale(${idx})" class="px-2.5 py-1.5 rounded-lg bg-rose-500/20 text-rose-300 border border-rose-500/30 font-bold text-[11px]">Deshacer</button>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+
+            document.getElementById('stat-stock').textContent = totalStock;
+            document.getElementById('stat-capital-stock').textContent = capitalStockUSDT.toFixed(2);
+            document.getElementById('stat-inversion').textContent = Number(LEDGER.totalInversionReal || 0).toFixed(2);
+            document.getElementById('stat-profit').textContent = Number(LEDGER.gananciaTotalReal || 0).toFixed(2);
+            document.getElementById('stat-sales-usdt').textContent = `Ventas: ${Number(LEDGER.totalVentasReal || 0).toFixed(2)} USDT`;
+            document.getElementById('stat-retail-ves').textContent = `Bs. ${(retailUSD * BCV_RATE).toLocaleString('es-VE', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+        }
+
+        function sellUnit(idx) {
+            const p = DATA.products[idx];
+            if (!p || p.stock <= 0) return;
+
+            const meta = LEDGER.byProduct[p.id] || { lastUsdtSale: 0, lastProfit: 0, salesCount: 0 };
+            const suggested = (Number(p.priceUSD) * (BCV_RATE / Math.max(BCV_RATE, 1))).toFixed(2);
+            const raw = prompt(`¿Cuántos USDT compraste con la venta de "${p.name}"?`, meta.lastUsdtSale > 0 ? meta.lastUsdtSale : suggested);
+            if (raw === null) return;
+
+            const usdtSale = parseFloat(raw);
+            if (Number.isNaN(usdtSale) || usdtSale < 0) {
+                alert('Ingresa un monto válido en USDT.');
+                return;
+            }
+
+            const profit = usdtSale - (Number(p.costUSDT) || 0);
+            p.stock = Math.max(0, (parseInt(p.stock, 10) || 0) - 1);
+
+            LEDGER.totalVentasReal += usdtSale;
+            LEDGER.gananciaTotalReal += profit;
+            LEDGER.byProduct[p.id] = {
+                lastUsdtSale: usdtSale,
+                lastProfit: profit,
+                salesCount: (meta.salesCount || 0) + 1
+            };
+
+            saveLedger();
+            renderInventory();
+            renderAdminProducts();
+            showToast(`Venta registrada (${profit >= 0 ? '+' : ''}${profit.toFixed(2)} USDT). Recuerda sincronizar.`);
+        }
+
+        function undoSale(idx) {
+            const p = DATA.products[idx];
+            if (!p) return;
+            const meta = LEDGER.byProduct[p.id];
+            if (!meta || meta.salesCount <= 0) {
+                alert('Este producto no tiene ventas registradas para deshacer.');
+                return;
+            }
+
+            LEDGER.totalVentasReal = Math.max(0, LEDGER.totalVentasReal - (meta.lastUsdtSale || 0));
+            LEDGER.gananciaTotalReal -= (meta.lastProfit || 0);
+            p.stock = (parseInt(p.stock, 10) || 0) + 1;
+            LEDGER.byProduct[p.id] = { lastUsdtSale: 0, lastProfit: 0, salesCount: Math.max(0, meta.salesCount - 1) };
+
+            saveLedger();
+            renderInventory();
+            renderAdminProducts();
+            showToast('Venta revertida.');
+        }
+
+        function resetInvestment() {
+            if (confirm('¿Reiniciar la Inversión Acumulada a 0.00 USDT?')) {
+                LEDGER.totalInversionReal = 0;
+                saveLedger();
+                renderInventory();
+            }
+        }
+
+        function exportBackup() {
+            const blob = new Blob([JSON.stringify({ ledger: LEDGER, products: DATA.products }, null, 2)], { type: 'application/json' });
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = 'respaldo_phantom_inventario.json';
+            a.click();
+        }
+
+        function importBackup(e) {
+            const file = e.target.files?.[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = ev => {
+                try {
+                    const parsed = JSON.parse(ev.target.result);
+                    if (parsed.ledger) {
+                        LEDGER = { ...LEDGER, ...parsed.ledger };
+                        saveLedger();
+                    }
+                    if (Array.isArray(parsed.products)) {
+                        DATA.products = parsed.products;
+                        renderAdminProducts();
+                    }
+                    renderInventory();
+                    showToast('Respaldo importado.');
+                } catch (_) {
+                    alert('Archivo JSON inválido.');
+                }
+            };
+            reader.readAsText(file);
+            e.target.value = '';
         }
 
         async function pushToGitHub(commitMessage) {
             const btn = document.getElementById('save-all-btn');
             if (btn) btn.disabled = true;
-
             try {
                 if (!fileSHA) await fetchCurrentFileSHA();
 
@@ -274,184 +500,99 @@
                         ...p,
                         priceUSD: Math.max(0, Number(p.priceUSD) || 0),
                         oldPriceUSD: Math.max(0, Number(p.oldPriceUSD) || 0),
+                        costUSDT: Math.max(0, Number(p.costUSDT) || 0),
                         stock: Math.max(0, parseInt(p.stock, 10) || 0)
                     }))
                 };
 
-                const contentString = JSON.stringify(cleanData, null, 2);
-                const contentEncoded = btoa(unescape(encodeURIComponent(contentString)));
-
-                const bodyPayload = {
-                    message: commitMessage,
-                    content: contentEncoded,
-                    ...(fileSHA ? { sha: fileSHA } : {})
-                };
+                const contentEncoded = btoa(unescape(encodeURIComponent(JSON.stringify(cleanData, null, 2))));
+                const payload = { message: commitMessage, content: contentEncoded, ...(fileSHA ? { sha: fileSHA } : {}) };
 
                 let res = await fetch(`https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/contents/${FILE_PATH}`, {
                     method: 'PUT',
-                    headers: {
-                        'Authorization': `Bearer ${getAuthToken()}`,
-                        'Content-Type': 'application/json'
-                    },
-                    body: JSON.stringify(bodyPayload)
+                    headers: { 'Authorization': `Bearer ${getAuthToken()}`, 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
                 });
 
                 if (res.status === 409 || res.status === 422) {
                     await fetchCurrentFileSHA();
-                    bodyPayload.sha = fileSHA;
+                    payload.sha = fileSHA;
                     res = await fetch(`https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/contents/${FILE_PATH}`, {
                         method: 'PUT',
-                        headers: {
-                            'Authorization': `Bearer ${getAuthToken()}`,
-                            'Content-Type': 'application/json'
-                        },
-                        body: JSON.stringify(bodyPayload)
+                        headers: { 'Authorization': `Bearer ${getAuthToken()}`, 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
                     });
                 }
 
                 if (res.ok) {
-                    const resultData = await res.json();
-                    if (resultData.content && resultData.content.sha) fileSHA = resultData.content.sha;
-                    showStatusToast("¡Cambios guardados en GitHub!");
-                    return true;
+                    const out = await res.json();
+                    if (out.content?.sha) fileSHA = out.content.sha;
+                    showToast('¡Sincronizado con GitHub!');
                 } else {
-                    const errData = await res.json().catch(() => ({}));
-                    alert("Error al guardar en GitHub: " + (errData.message || `HTTP ${res.status}`));
-                    return false;
+                    const err = await res.json().catch(() => ({}));
+                    alert('Error GitHub: ' + (err.message || res.status));
                 }
-            } catch (e) {
-                alert("Error de red al intentar guardar en GitHub.");
-                return false;
             } finally {
                 if (btn) btn.disabled = false;
             }
         }
 
-        function fileToBase64(file) {
-            return new Promise((resolve, reject) => {
-                const reader = new FileReader();
+        function saveAllToGitHub(msg) { return pushToGitHub(msg); }
+        function saveWhatsAppConfig() {
+            DATA.config.whatsappNumber = document.getElementById('whatsapp-number').value.trim();
+            DATA.config.whatsappMessage = document.getElementById('whatsapp-message').value;
+            DATA.config.preorderMessage = document.getElementById('preorder-message').value;
+            return pushToGitHub('Update WhatsApp Config');
+        }
+        function saveVisibilityConfig() {
+            DATA.visibility.gorras = document.getElementById('toggle-gorras').checked;
+            DATA.visibility.crocs = document.getElementById('toggle-crocs').checked;
+            DATA.visibility.proximamente = document.getElementById('toggle-proximamente').checked;
+            return pushToGitHub('Update Visibility Config');
+        }
+
+        async function uploadMediaFile(idx, fileInput, kind) {
+            const file = fileInput.files?.[0];
+            if (!file) return;
+            const isVideo = kind === 'video';
+            const reader = new FileReader();
+            const base64 = await new Promise((resolve, reject) => {
                 reader.onload = () => resolve(reader.result.split(',')[1]);
                 reader.onerror = reject;
                 reader.readAsDataURL(file);
             });
-        }
-
-        async function uploadMediaFile(idx, fileInput, kind) {
-            const file = fileInput.files && fileInput.files[0];
-            if (!file) return;
-
-            const isVideo = kind === 'video';
-            if (isVideo && !file.type.startsWith('video/')) {
-                alert('Selecciona un archivo de video válido (MP4, WEBM).');
-                fileInput.value = '';
-                return;
-            }
-            if (!isVideo && !file.type.startsWith('image/')) {
-                alert('Selecciona una imagen válida (JPG, PNG, WEBP).');
-                fileInput.value = '';
-                return;
-            }
-
-            const maxMB = isVideo ? 15 : 4;
-            if (file.size > maxMB * 1024 * 1024) {
-                alert(`El archivo supera los ${maxMB} MB.`);
-                fileInput.value = '';
-                return;
-            }
-
-            showStatusToast(isVideo ? "Subiendo video a GitHub..." : "Subiendo foto a GitHub...");
-            try {
-                const ext = (file.name.split('.').pop() || (isVideo ? 'mp4' : 'jpg')).toLowerCase().replace(/[^a-z0-9]/g, '');
-                const prodId = DATA.products[idx].id || Date.now();
-                const folder = isVideo ? VIDEOS_FOLDER : IMAGES_FOLDER;
-                const repoPath = `${folder}/prod-${prodId}-${Date.now()}.${ext}`;
-                const base64Content = await fileToBase64(file);
-
-                const res = await fetch(`https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/contents/${repoPath}`, {
-                    method: 'PUT',
-                    headers: {
-                        'Authorization': `Bearer ${getAuthToken()}`,
-                        'Content-Type': 'application/json'
-                    },
-                    body: JSON.stringify({
-                        message: `Upload ${kind} for product ${prodId}`,
-                        content: base64Content
-                    })
-                });
-
-                if (!res.ok) {
-                    const err = await res.json().catch(() => ({}));
-                    throw new Error(err.message || `HTTP ${res.status}`);
-                }
-
-                const publicUrl = `https://${REPO_OWNER.toLowerCase()}.github.io/${REPO_NAME}/${repoPath}`;
-                if (isVideo) {
-                    DATA.products[idx].videoUrl = publicUrl;
-                } else {
-                    DATA.products[idx].imageUrl = publicUrl;
-                }
+            const ext = (file.name.split('.').pop() || (isVideo ? 'mp4' : 'jpg')).toLowerCase().replace(/[^a-z0-9]/g, '');
+            const folder = isVideo ? VIDEOS_FOLDER : IMAGES_FOLDER;
+            const repoPath = `${folder}/prod-${DATA.products[idx].id}-${Date.now()}.${ext}`;
+            const res = await fetch(`https://api.github.com/repos/${REPO_OWNER}/${REPO_NAME}/contents/${repoPath}`, {
+                method: 'PUT',
+                headers: { 'Authorization': `Bearer ${getAuthToken()}`, 'Content-Type': 'application/json' },
+                body: JSON.stringify({ message: `Upload ${kind}`, content: base64 })
+            });
+            if (res.ok) {
+                const url = `https://${REPO_OWNER.toLowerCase()}.github.io/${REPO_NAME}/${repoPath}`;
+                if (isVideo) DATA.products[idx].videoUrl = url;
+                else DATA.products[idx].imageUrl = url;
                 renderAdminProducts();
-                showStatusToast("¡Archivo subido! Guarda el catálogo.");
-            } catch (e) {
-                alert("Error subiendo el archivo: " + e.message);
-            } finally {
-                fileInput.value = '';
+                showToast('Archivo subido. Guarda el catálogo.');
             }
-        }
-
-        async function saveWhatsAppConfig() {
-            DATA.config.whatsappNumber = document.getElementById('whatsapp-number').value.trim();
-            DATA.config.whatsappMessage = document.getElementById('whatsapp-message').value;
-            DATA.config.preorderMessage = document.getElementById('preorder-message').value;
-            await pushToGitHub("Update WhatsApp Config");
-        }
-
-        async function saveVisibilityConfig() {
-            DATA.visibility.gorras = document.getElementById('toggle-gorras').checked;
-            DATA.visibility.crocs = document.getElementById('toggle-crocs').checked;
-            DATA.visibility.proximamente = document.getElementById('toggle-proximamente').checked;
-            await pushToGitHub("Update Visibility Config");
-        }
-
-        async function saveAllProducts() {
-            await pushToGitHub("Update Products Catalog");
-        }
-
-        function updatePriceField(idx, field, rawVal) {
-            if (rawVal === '' || rawVal === '.') {
-                DATA.products[idx][field] = 0;
-                return;
-            }
-            const parsed = parseFloat(rawVal);
-            if (!Number.isNaN(parsed) && parsed >= 0) {
-                DATA.products[idx][field] = parsed;
-            }
+            fileInput.value = '';
         }
 
         function renderAdminProducts() {
             const container = document.getElementById('admin-products-list');
-            if (!DATA.products.length) {
-                container.innerHTML = `<div class="text-center py-12 bg-phantom-900/40 rounded-2xl border border-white/5"><p class="text-xs text-phantom-400 font-medium">No hay productos registrados.</p></div>`;
-                return;
-            }
-
             container.innerHTML = DATA.products.map((p, idx) => {
                 const sizesStr = Array.isArray(p.sizes) ? p.sizes.join(', ') : (p.sizes || 'Única');
-                const subfilter = p.subfilter || 'todas';
-                const priceVal = Number(p.priceUSD) || 0;
-                const oldPriceVal = Number(p.oldPriceUSD) || 0;
-                const hasPreviewImg = p.imageUrl && !String(p.imageUrl).match(/\.(mp4|webm|mov)(\?.*)?$/i);
-
                 return `
-                    <div class="bg-phantom-900/90 p-4 sm:p-5 rounded-2xl border border-white/10 space-y-3.5">
+                    <div class="bg-phantom-900/90 p-4 rounded-2xl border border-white/10 space-y-3">
                         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                             <div class="sm:col-span-2">
                                 <label class="block text-[10px] font-bold text-phantom-400 uppercase mb-1">Nombre</label>
-                                <input type="text" value="${(p.name || '').replace(/"/g, '&quot;')}" oninput="DATA.products[${idx}].name = this.value" class="w-full input-dark text-xs p-3 rounded-xl">
+                                <input type="text" value="${(p.name || '').replace(/"/g, '&quot;')}" oninput="DATA.products[${idx}].name = this.value; renderInventory();" class="w-full input-dark text-xs p-2.5 rounded-xl">
                             </div>
                             <div>
                                 <label class="block text-[10px] font-bold text-phantom-400 uppercase mb-1">Categoría</label>
-                                <select onchange="DATA.products[${idx}].category = this.value" class="w-full input-dark text-xs p-3 rounded-xl cursor-pointer">
+                                <select onchange="DATA.products[${idx}].category = this.value; renderInventory();" class="w-full input-dark text-xs p-2.5 rounded-xl">
                                     <option value="gorras" ${p.category === 'gorras' ? 'selected' : ''}>Gorras</option>
                                     <option value="crocs" ${p.category === 'crocs' ? 'selected' : ''}>Crocs</option>
                                     <option value="proximamente" ${p.category === 'proximamente' ? 'selected' : ''}>Próximamente</option>
@@ -459,114 +600,81 @@
                             </div>
                         </div>
 
-                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
                             <div>
-                                <label class="block text-[10px] font-bold text-phantom-400 uppercase mb-1">Etiqueta / Estado</label>
-                                <select onchange="DATA.products[${idx}].subfilter = this.value" class="w-full input-dark text-xs p-3 rounded-xl cursor-pointer">
-                                    <option value="todas" ${subfilter === 'todas' || subfilter === 'normal' ? 'selected' : ''}>⚪ Normal</option>
-                                    <option value="exclusivas" ${subfilter === 'exclusivas' ? 'selected' : ''}>⭐ Exclusiva</option>
-                                    <option value="ofertas" ${subfilter === 'ofertas' ? 'selected' : ''}>🔥 Oferta</option>
-                                </select>
+                                <label class="block text-[10px] font-bold text-phantom-400 uppercase mb-1">Precio Venta ($)</label>
+                                <input type="number" step="0.01" min="0" value="${Number(p.priceUSD) || 0}" oninput="DATA.products[${idx}].priceUSD = parseFloat(this.value) || 0; renderInventory();" class="w-full input-dark text-xs p-2.5 rounded-xl">
                             </div>
                             <div>
-                                <label class="block text-[10px] font-bold text-phantom-400 uppercase mb-1">Precio Actual ($)</label>
-                                <input type="number" step="0.01" min="0" value="${priceVal}" oninput="updatePriceField(${idx}, 'priceUSD', this.value)" class="w-full input-dark text-xs p-3 rounded-xl">
+                                <label class="block text-[10px] font-bold text-sky-300 uppercase mb-1">Costo (USDT)</label>
+                                <input type="number" step="0.01" min="0" value="${Number(p.costUSDT) || 0}" oninput="DATA.products[${idx}].costUSDT = parseFloat(this.value) || 0; renderInventory();" class="w-full input-dark text-xs p-2.5 rounded-xl">
                             </div>
                             <div>
-                                <label class="block text-[10px] font-bold text-phantom-400 uppercase mb-1">Precio Anterior ($ - Oferta)</label>
-                                <input type="number" step="0.01" min="0" value="${oldPriceVal || ''}" oninput="updatePriceField(${idx}, 'oldPriceUSD', this.value)" placeholder="Ej: 30.00" class="w-full input-dark text-xs p-3 rounded-xl">
+                                <label class="block text-[10px] font-bold text-phantom-400 uppercase mb-1">Oferta Antes ($)</label>
+                                <input type="number" step="0.01" min="0" value="${Number(p.oldPriceUSD) || ''}" oninput="DATA.products[${idx}].oldPriceUSD = parseFloat(this.value) || 0;" class="w-full input-dark text-xs p-2.5 rounded-xl">
+                            </div>
+                            <div>
+                                <label class="block text-[10px] font-bold text-phantom-400 uppercase mb-1">Stock</label>
+                                <input type="number" min="0" value="${parseInt(p.stock, 10) || 0}" oninput="DATA.products[${idx}].stock = parseInt(this.value, 10) || 0; renderInventory();" class="w-full input-dark text-xs p-2.5 rounded-xl">
                             </div>
                         </div>
 
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                             <div>
-                                <label class="block text-[10px] font-bold text-phantom-400 uppercase mb-1">Stock (0 = Agotado)</label>
-                                <input type="number" min="0" value="${parseInt(p.stock, 10) || 0}" oninput="DATA.products[${idx}].stock = parseInt(this.value, 10) || 0" class="w-full input-dark text-xs p-3 rounded-xl">
+                                <label class="block text-[10px] font-bold text-phantom-400 uppercase mb-1">Etiqueta</label>
+                                <select onchange="DATA.products[${idx}].subfilter = this.value" class="w-full input-dark text-xs p-2.5 rounded-xl">
+                                    <option value="todas" ${p.subfilter === 'todas' ? 'selected' : ''}>Normal</option>
+                                    <option value="exclusivas" ${p.subfilter === 'exclusivas' ? 'selected' : ''}>Exclusiva</option>
+                                    <option value="ofertas" ${p.subfilter === 'ofertas' ? 'selected' : ''}>Oferta</option>
+                                </select>
                             </div>
                             <div>
-                                <label class="block text-[10px] font-bold text-phantom-400 uppercase mb-1">Tallas (separadas por coma)</label>
-                                <input type="text" value="${sizesStr.replace(/"/g, '&quot;')}" oninput="updateProductSizes(${idx}, this.value)" class="w-full input-dark text-xs p-3 rounded-xl">
+                                <label class="block text-[10px] font-bold text-phantom-400 uppercase mb-1">Tallas</label>
+                                <input type="text" value="${sizesStr.replace(/"/g, '&quot;')}" oninput="DATA.products[${idx}].sizes = this.value.split(',').map(s => s.trim()).filter(Boolean);" class="w-full input-dark text-xs p-2.5 rounded-xl">
                             </div>
                         </div>
 
-                        <!-- Foto (respaldo o cuando no hay video) -->
-                        <div class="p-3.5 rounded-2xl bg-phantom-950/70 border border-white/10 space-y-2.5">
-                            <div class="flex items-center justify-between gap-2">
-                                <label class="block text-[10px] font-bold text-phantom-400 uppercase">Foto de la Tarjeta</label>
-                                <label class="px-3 py-1.5 rounded-lg bg-white text-black hover:bg-phantom-200 text-[11px] font-bold cursor-pointer flex items-center gap-1.5 transition-all">
-                                    <i data-lucide="image-plus" class="w-3.5 h-3.5"></i>
-                                    <span>Subir Foto</span>
-                                    <input type="file" accept="image/*" class="hidden" onchange="uploadMediaFile(${idx}, this, 'image')">
-                                </label>
-                            </div>
-                            <div class="flex items-center gap-3">
-                                ${hasPreviewImg ? `<img src="${p.imageUrl}" alt="Vista previa" class="w-12 h-12 rounded-xl object-cover border border-white/15 shrink-0 bg-black">` : `<div class="w-12 h-12 rounded-xl bg-phantom-900 border border-white/10 flex items-center justify-center text-phantom-500 shrink-0"><i data-lucide="image" class="w-4 h-4"></i></div>`}
-                                <input type="text" value="${(p.imageUrl || '').replace(/"/g, '&quot;')}" oninput="DATA.products[${idx}].imageUrl = this.value" placeholder="URL de foto o sube una imagen..." class="w-full input-dark text-xs p-2.5 rounded-xl">
-                            </div>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <input type="text" value="${(p.imageUrl || '').replace(/"/g, '&quot;')}" oninput="DATA.products[${idx}].imageUrl = this.value" placeholder="URL Foto" class="flex-1 min-w-[180px] input-dark text-xs p-2.5 rounded-xl">
+                            <label class="px-3 py-2 rounded-xl bg-white text-black text-xs font-bold cursor-pointer">Foto<input type="file" accept="image/*" class="hidden" onchange="uploadMediaFile(${idx}, this, 'image')"></label>
+                            <label class="px-3 py-2 rounded-xl bg-white/15 text-white text-xs font-bold cursor-pointer">Video<input type="file" accept="video/*" class="hidden" onchange="uploadMediaFile(${idx}, this, 'video')"></label>
+                            <button onclick="deleteProduct(${idx})" class="px-3 py-2 rounded-xl bg-rose-500/20 text-rose-300 text-xs font-bold">Borrar</button>
                         </div>
 
-                        <!-- Video (prioritario en la tarjeta si existe) -->
-                        <div class="p-3.5 rounded-2xl bg-phantom-950/70 border border-white/10 space-y-2.5">
-                            <div class="flex items-center justify-between gap-2">
-                                <label class="block text-[10px] font-bold text-phantom-400 uppercase">Video de la Tarjeta (MP4)</label>
-                                <label class="px-3 py-1.5 rounded-lg bg-white/15 text-white hover:bg-white hover:text-black text-[11px] font-bold cursor-pointer flex items-center gap-1.5 transition-all border border-white/15">
-                                    <i data-lucide="video" class="w-3.5 h-3.5"></i>
-                                    <span>Subir Video</span>
-                                    <input type="file" accept="video/*" class="hidden" onchange="uploadMediaFile(${idx}, this, 'video')">
-                                </label>
-                            </div>
-                            <div class="flex items-center gap-2">
-                                <input type="text" value="${(p.videoUrl || '').replace(/"/g, '&quot;')}" oninput="DATA.products[${idx}].videoUrl = this.value" placeholder="URL de video MP4 o sube un video..." class="w-full input-dark text-xs p-2.5 rounded-xl">
-                                <button onclick="deleteProduct(${idx})" class="px-3.5 py-2.5 bg-rose-500/10 hover:bg-rose-500 text-rose-400 hover:text-white text-xs font-bold rounded-xl transition-all border border-rose-500/20 shrink-0" title="Eliminar producto">
-                                    <i data-lucide="trash-2" class="w-4 h-4"></i>
-                                </button>
-                            </div>
-                        </div>
-
-                        <div>
-                            <label class="block text-[10px] font-bold text-phantom-400 uppercase mb-1">Descripción</label>
-                            <textarea rows="2" oninput="DATA.products[${idx}].description = this.value" class="w-full input-dark text-xs p-3 rounded-xl resize-none">${p.description || ''}</textarea>
-                        </div>
+                        <textarea rows="2" oninput="DATA.products[${idx}].description = this.value" class="w-full input-dark text-xs p-2.5 rounded-xl resize-none">${p.description || ''}</textarea>
                     </div>
                 `;
             }).join('');
             lucide.createIcons();
         }
 
-        function updateProductSizes(idx, val) {
-            DATA.products[idx].sizes = val.split(',').map(s => s.trim()).filter(Boolean);
-        }
-
         function addProduct() {
+            const stock = 1;
+            const cost = 0;
             DATA.products.unshift({
-                id: Date.now(),
-                name: "Nuevo Producto",
-                category: "gorras",
-                subfilter: "todas",
-                priceUSD: 25.0,
-                oldPriceUSD: 0,
-                stock: 10,
-                sizes: ["Única"],
-                badge: "Disponible",
-                imageUrl: "",
-                videoUrl: "",
-                description: "Descripción detallada del producto"
+                id: Date.now(), name: "Nuevo Producto", category: "gorras", subfilter: "todas",
+                priceUSD: 25, oldPriceUSD: 0, costUSDT: cost, stock, sizes: ["Única"],
+                badge: "Disponible", imageUrl: "", videoUrl: "", description: ""
             });
+            LEDGER.totalInversionReal += cost * stock;
+            saveLedger();
             renderAdminProducts();
+            renderInventory();
         }
 
         function deleteProduct(idx) {
-            if (confirm('¿Estás seguro de eliminar este producto?')) {
+            if (confirm('¿Eliminar este producto?')) {
                 DATA.products.splice(idx, 1);
                 renderAdminProducts();
+                renderInventory();
             }
         }
 
-        function showStatusToast(msg) {
+        function showToast(msg) {
             const toast = document.getElementById('status-toast');
-            document.getElementById('toast-status-msg').innerText = msg;
+            document.getElementById('toast-status-msg').textContent = msg;
             toast.classList.remove('translate-y-20', 'opacity-0', 'pointer-events-none');
-            setTimeout(() => toast.classList.add('translate-y-20', 'opacity-0', 'pointer-events-none'), 2500);
+            setTimeout(() => toast.classList.add('translate-y-20', 'opacity-0', 'pointer-events-none'), 2600);
         }
     </script>
 </body>
