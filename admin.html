@@ -143,9 +143,10 @@
                 <div class="text-phantom-300">
                     Valor estimado en vitrina: <strong id="stat-retail-ves" class="text-white">Bs. 0.00</strong>
                 </div>
-                <div class="flex items-center gap-2">
+                <div class="flex flex-wrap items-center gap-2">
                     <button onclick="exportBackup()" class="px-3 py-2 rounded-xl bg-sky-500/15 text-sky-300 border border-sky-500/30 font-bold hover:bg-sky-500 hover:text-black transition-all">Exportar JSON</button>
                     <button onclick="document.getElementById('import-ledger').click()" class="px-3 py-2 rounded-xl bg-violet-500/15 text-violet-300 border border-violet-500/30 font-bold hover:bg-violet-500 hover:text-white transition-all">Importar JSON</button>
+                    <button onclick="resetLedgerCompletely()" class="px-3 py-2 rounded-xl bg-rose-500/15 text-rose-300 border border-rose-500/30 font-bold hover:bg-rose-500 hover:text-white transition-all">Reset Total</button>
                     <input type="file" id="import-ledger" accept=".json" class="hidden" onchange="importBackup(event)">
                 </div>
             </div>
@@ -789,6 +790,21 @@
             saveLedger();
             renderInventory();
             showToast('Capital Invertido actualizado.');
+        }
+
+        function resetLedgerCompletely() {
+            if (!confirm('¿Reiniciar a 0 Capital Invertido, Caja, Ganancia Neta, Ventas y el historial de movimientos?')) return;
+            LEDGER = {
+                totalVentasReal: 0,
+                gananciaTotalReal: 0,
+                totalInversionReal: 0,
+                cajaUSDT: 0,
+                byProduct: {},
+                movements: []
+            };
+            saveLedger();
+            renderInventory();
+            showToast('Finanzas y movimientos reiniciados a 0.');
         }
 
         function exportBackup() {
