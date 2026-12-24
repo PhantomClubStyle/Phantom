@@ -87,10 +87,11 @@
 
         <!-- TAB 1: INVENTARIO & FINANZAS -->
         <section id="tab-inventory" class="space-y-4">
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
                 <div class="glass-panel p-4 rounded-2xl">
                     <p class="text-[10px] uppercase tracking-wider text-phantom-400">En Stock (Catálogo)</p>
                     <h3 id="stat-stock" class="text-xl font-black text-white mt-1">0</h3>
+                    <span class="text-[10px] text-phantom-500">Unidades activas</span>
                 </div>
                 <div class="glass-panel p-4 rounded-2xl">
                     <p class="text-[10px] uppercase tracking-wider text-phantom-400">Capital en Stock</p>
@@ -100,32 +101,42 @@
                 <div class="glass-panel p-4 rounded-2xl cursor-pointer border-amber-500/30 hover:border-amber-400/60 transition-all" onclick="resetInvestment()" title="Toca para ajustar o reiniciar el capital invertido">
                     <p class="text-[10px] uppercase tracking-wider text-amber-300">Capital Invertido</p>
                     <h3 id="stat-inversion" class="text-xl font-black text-amber-400 mt-1">0.00</h3>
-                    <span class="text-[10px] text-phantom-400">No baja al vender</span>
+                    <span class="text-[10px] text-phantom-400">Total lotes · Toca para editar</span>
                 </div>
-                <div class="glass-panel p-4 rounded-2xl cursor-pointer border-emerald-500/30 hover:border-emerald-400/60 transition-all" onclick="openProfitModal('withdraw')" title="Toca para retirar, ajustar o reiniciar ganancia">
-                    <p class="text-[10px] uppercase tracking-wider text-emerald-300">Ganancia Neta Real</p>
+                <div class="glass-panel p-4 rounded-2xl cursor-pointer border-cyan-500/30 hover:border-cyan-400/60 transition-all" onclick="openCashModal()" title="Dinero líquido que se mueve para compras y reposición">
+                    <p class="text-[10px] uppercase tracking-wider text-cyan-300">Caja / Liquidez</p>
+                    <h3 id="stat-cash" class="text-xl font-black text-cyan-300 mt-1">0.00</h3>
+                    <span class="text-[10px] text-phantom-400">USDT disponibles · Toca para ajustar</span>
+                </div>
+                <div class="glass-panel p-4 rounded-2xl cursor-pointer border-emerald-500/30 hover:border-emerald-400/60 transition-all" onclick="openProfitModal('withdraw')" title="Toca para retirar, modificar o reiniciar ganancia">
+                    <p class="text-[10px] uppercase tracking-wider text-emerald-300">Ganancia Neta</p>
                     <h3 id="stat-profit" class="text-xl font-black text-emerald-400 mt-1">0.00</h3>
-                    <span id="stat-sales-usdt" class="text-[10px] text-phantom-400">Toca para gestionar</span>
+                    <span id="stat-sales-usdt" class="text-[10px] text-phantom-400">Toca para retirar / ajustar</span>
+                </div>
+                <div class="glass-panel p-4 rounded-2xl">
+                    <p class="text-[10px] uppercase tracking-wider text-phantom-400">Ventas Acumuladas</p>
+                    <h3 id="stat-sales-total" class="text-xl font-black text-white mt-1">0.00</h3>
+                    <span class="text-[10px] text-phantom-500">USDT cobrados</span>
                 </div>
             </div>
 
-            <!-- REGISTRO DE MOVIMIENTOS DE GANANCIA -->
+            <!-- REGISTRO DE MOVIMIENTOS -->
             <div class="glass-panel p-4 sm:p-5 rounded-3xl space-y-3">
                 <div class="flex flex-wrap items-center justify-between gap-2">
                     <div>
                         <h2 class="text-xs font-black uppercase tracking-wider text-white flex items-center gap-1.5">
                             <i data-lucide="receipt-text" class="w-4 h-4 text-emerald-400"></i>
-                            <span>Registro de Ganancia y Retiros</span>
+                            <span>Registro de Dinero y Retiros</span>
                         </h2>
-                        <p class="text-[11px] text-phantom-400 mt-0.5">Trazabilidad de dinero tomado, reinvertido o reiniciado por lote.</p>
+                        <p class="text-[11px] text-phantom-400 mt-0.5">Historial de ventas, reposiciones de lotes, retiros y reinicios.</p>
                     </div>
                     <div class="flex flex-wrap items-center gap-1.5">
-                        <button onclick="openProfitModal('withdraw')" class="px-3 py-1.5 rounded-xl bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 text-[11px] font-bold hover:bg-emerald-500 hover:text-black transition-all">Tomar / Retirar</button>
+                        <button onclick="openProfitModal('withdraw')" class="px-3 py-1.5 rounded-xl bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 text-[11px] font-bold hover:bg-emerald-500 hover:text-black transition-all">Retirar Ganancia</button>
                         <button onclick="openProfitModal('adjust')" class="px-3 py-1.5 rounded-xl bg-sky-500/15 text-sky-300 border border-sky-500/30 text-[11px] font-bold hover:bg-sky-500 hover:text-black transition-all">Modificar</button>
                         <button onclick="openProfitModal('reset')" class="px-3 py-1.5 rounded-xl bg-rose-500/15 text-rose-300 border border-rose-500/30 text-[11px] font-bold hover:bg-rose-500 hover:text-white transition-all">Reiniciar a 0</button>
                     </div>
                 </div>
-                <div id="profit-movements-list" class="max-h-56 overflow-y-auto divide-y divide-white/5 rounded-2xl bg-phantom-950/70 border border-white/5"></div>
+                <div id="profit-movements-list" class="max-h-60 overflow-y-auto divide-y divide-white/5 rounded-2xl bg-phantom-950/70 border border-white/5"></div>
             </div>
 
             <div class="glass-panel p-4 rounded-2xl flex flex-wrap items-center justify-between gap-2 text-xs">
@@ -233,6 +244,11 @@
                 <input type="number" step="0.01" id="profit-amount-input" placeholder="0.00" class="w-full input-dark text-sm p-3 rounded-xl">
             </div>
 
+            <label id="profit-deduct-cash-wrap" class="flex items-center gap-2.5 text-xs text-phantom-200 bg-phantom-950/80 p-3 rounded-xl border border-white/10 cursor-pointer">
+                <input type="checkbox" id="profit-deduct-cash" checked class="w-4 h-4 accent-cyan-400">
+                <span>Descontar también de <strong>Caja / Liquidez</strong> (si ya sacaste los USDT de la tienda)</span>
+            </label>
+
             <div>
                 <label class="block text-[10px] font-bold uppercase tracking-wider text-phantom-400 mb-1">Motivo / Destino del dinero</label>
                 <input type="text" id="profit-note-input" placeholder="Ej: Pago lote gorras, envío MRW, cierre de lote..." class="w-full input-dark text-sm p-3 rounded-xl">
@@ -241,6 +257,35 @@
             <div class="flex gap-2 pt-1">
                 <button onclick="closeProfitModal()" class="flex-1 py-3 rounded-xl bg-white/10 text-xs font-bold text-phantom-300">Cancelar</button>
                 <button onclick="submitProfitAction()" class="flex-1 py-3 rounded-xl bg-white text-black text-xs font-black uppercase tracking-wider">Guardar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL AJUSTE DE CAJA -->
+    <div id="cash-modal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden items-center justify-center p-4">
+        <div class="glass-panel p-6 rounded-3xl max-w-md w-full space-y-4">
+            <div class="flex items-center justify-between">
+                <h3 class="text-sm font-black uppercase tracking-wider text-white">Ajustar Caja / Liquidez</h3>
+                <button onclick="closeCashModal()" class="p-1.5 rounded-lg bg-white/10 text-phantom-300 hover:text-white">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+            <p class="text-xs text-phantom-400">Úsalo para depositar capital inicial de un lote o registrar un gasto operativo directo en USDT.</p>
+            <div class="grid grid-cols-2 gap-2 bg-phantom-950 p-1 rounded-xl border border-white/10 text-xs font-bold">
+                <button id="cm-mode-deposit" onclick="setCashMode('deposit')" class="py-2 rounded-lg bg-white text-black">+ Ingresar / Fondear</button>
+                <button id="cm-mode-expense" onclick="setCashMode('expense')" class="py-2 rounded-lg text-phantom-400">- Gasto / Compra</button>
+            </div>
+            <div>
+                <label class="block text-[10px] font-bold uppercase tracking-wider text-phantom-400 mb-1">Monto (USDT)</label>
+                <input type="number" step="0.01" id="cash-amount-input" placeholder="0.00" class="w-full input-dark text-sm p-3 rounded-xl">
+            </div>
+            <div>
+                <label class="block text-[10px] font-bold uppercase tracking-wider text-phantom-400 mb-1">Nota</label>
+                <input type="text" id="cash-note-input" placeholder="Ej: Fondeo lote nuevo, pago aduana, compra bolsas..." class="w-full input-dark text-sm p-3 rounded-xl">
+            </div>
+            <div class="flex gap-2 pt-1">
+                <button onclick="closeCashModal()" class="flex-1 py-3 rounded-xl bg-white/10 text-xs font-bold text-phantom-300">Cancelar</button>
+                <button onclick="submitCashAction()" class="flex-1 py-3 rounded-xl bg-white text-black text-xs font-black uppercase tracking-wider">Guardar</button>
             </div>
         </div>
     </div>
@@ -270,6 +315,7 @@
         let BCV_RATE = 881.07;
         let fileSHA = "";
         let profitModalMode = "withdraw";
+        let cashModalMode = "deposit";
 
         let DATA = {
             visibility: { gorras: true, crocs: true, proximamente: true },
@@ -286,6 +332,7 @@
             totalVentasReal: Number(rawLedger.totalVentasReal) || 0,
             gananciaTotalReal: Number(rawLedger.gananciaTotalReal) || 0,
             totalInversionReal: Number(rawLedger.totalInversionReal) || 0,
+            cajaUSDT: Number(rawLedger.cajaUSDT) || 0,
             byProduct: rawLedger.byProduct || {},
             movements: Array.isArray(rawLedger.movements) ? rawLedger.movements : []
         };
@@ -294,16 +341,18 @@
             localStorage.setItem(LEDGER_KEY, JSON.stringify(LEDGER));
         }
 
-        function logMovement(type, delta, balanceAfter, note) {
+        function logMovement(type, deltaProfit, deltaCash, note) {
             LEDGER.movements.unshift({
                 id: Date.now() + Math.random().toString(36).slice(2, 6),
                 date: new Date().toLocaleString('es-VE', { dateStyle: 'short', timeStyle: 'short' }),
                 type,
-                delta: Number(delta) || 0,
-                balanceAfter: Number(balanceAfter) || 0,
+                deltaProfit: Number(deltaProfit) || 0,
+                deltaCash: Number(deltaCash) || 0,
+                profitAfter: Number(LEDGER.gananciaTotalReal) || 0,
+                cashAfter: Number(LEDGER.cajaUSDT) || 0,
                 note: (note || '').trim() || 'Sin nota'
             });
-            if (LEDGER.movements.length > 200) LEDGER.movements.length = 200;
+            if (LEDGER.movements.length > 250) LEDGER.movements.length = 250;
             saveLedger();
         }
 
@@ -421,11 +470,14 @@
                 adjust: { label: 'Ajuste', cls: 'text-sky-300 bg-sky-500/15 border-sky-500/30' },
                 reset: { label: 'Reinicio 0', cls: 'text-rose-300 bg-rose-500/15 border-rose-500/30' },
                 sale: { label: 'Venta', cls: 'text-emerald-300 bg-emerald-500/15 border-emerald-500/30' },
+                restock: { label: 'Reposición', cls: 'text-cyan-300 bg-cyan-500/15 border-cyan-500/30' },
+                cash_in: { label: 'Fondeo Caja', cls: 'text-cyan-300 bg-cyan-500/15 border-cyan-500/30' },
+                cash_out: { label: 'Gasto Caja', cls: 'text-orange-300 bg-orange-500/15 border-orange-500/30' },
                 undo: { label: 'Deshacer', cls: 'text-violet-300 bg-violet-500/15 border-violet-500/30' }
             };
+            const fmt = (n) => `${n > 0 ? '+' : ''}${Number(n).toFixed(2)}`;
             box.innerHTML = list.map(m => {
                 const b = badges[m.type] || { label: m.type, cls: 'text-phantom-300 bg-white/10 border-white/15' };
-                const sign = m.delta > 0 ? '+' : '';
                 return `
                     <div class="p-3 flex flex-wrap items-center justify-between gap-2 text-xs">
                         <div class="min-w-0">
@@ -435,9 +487,10 @@
                             </div>
                             <p class="text-phantom-200 mt-1 break-words">${m.note}</p>
                         </div>
-                        <div class="text-right shrink-0">
-                            <div class="font-black ${m.delta >= 0 ? 'text-emerald-400' : 'text-rose-400'}">${sign}${Number(m.delta).toFixed(2)} USDT</div>
-                            <div class="text-[10px] text-phantom-500">Saldo: ${Number(m.balanceAfter).toFixed(2)}</div>
+                        <div class="text-right shrink-0 space-y-0.5">
+                            ${m.deltaProfit !== 0 ? `<div class="font-black ${m.deltaProfit >= 0 ? 'text-emerald-400' : 'text-rose-400'}">Ganancia: ${fmt(m.deltaProfit)}</div>` : ''}
+                            ${m.deltaCash !== 0 ? `<div class="font-bold ${m.deltaCash >= 0 ? 'text-cyan-300' : 'text-amber-300'}">Caja: ${fmt(m.deltaCash)}</div>` : ''}
+                            <div class="text-[10px] text-phantom-500">Gan: ${Number(m.profitAfter || 0).toFixed(2)} · Caja: ${Number(m.cashAfter || 0).toFixed(2)}</div>
                         </div>
                     </div>
                 `;
@@ -447,6 +500,7 @@
         function openProfitModal(mode = 'withdraw') {
             setProfitMode(mode);
             document.getElementById('profit-note-input').value = '';
+            document.getElementById('profit-deduct-cash').checked = (mode === 'withdraw');
             const modal = document.getElementById('profit-modal');
             modal.classList.remove('hidden');
             modal.classList.add('flex');
@@ -468,23 +522,27 @@
                     : "py-2 rounded-lg text-phantom-400";
             });
             const wrap = document.getElementById('profit-amount-wrap');
+            const deductWrap = document.getElementById('profit-deduct-cash-wrap');
             const label = document.getElementById('profit-amount-label');
             const input = document.getElementById('profit-amount-input');
             const title = document.getElementById('profit-modal-title');
 
             if (mode === 'withdraw') {
                 wrap.classList.remove('hidden');
-                title.textContent = 'Tomar / Retirar Ganancia';
+                deductWrap.classList.remove('hidden');
+                title.textContent = 'Retirar Ganancia';
                 label.textContent = 'Monto a retirar (USDT)';
                 input.value = '';
-                input.placeholder = 'Ej: 45.00';
+                input.placeholder = 'Ej: 10.00';
             } else if (mode === 'adjust') {
                 wrap.classList.remove('hidden');
+                deductWrap.classList.add('hidden');
                 title.textContent = 'Modificar Ganancia Neta';
                 label.textContent = 'Nuevo saldo exacto (USDT)';
                 input.value = Number(LEDGER.gananciaTotalReal || 0).toFixed(2);
             } else {
                 wrap.classList.add('hidden');
+                deductWrap.classList.add('hidden');
                 title.textContent = 'Reiniciar Ganancia a 0';
             }
         }
@@ -492,6 +550,7 @@
         function submitProfitAction() {
             const current = Number(LEDGER.gananciaTotalReal || 0);
             const note = document.getElementById('profit-note-input').value.trim();
+            const deductCash = document.getElementById('profit-deduct-cash').checked;
 
             if (profitModalMode === 'withdraw') {
                 const amount = parseFloat(document.getElementById('profit-amount-input').value);
@@ -499,9 +558,10 @@
                     alert('Ingresa un monto mayor a 0 para retirar.');
                     return;
                 }
-                const next = current - amount;
-                LEDGER.gananciaTotalReal = next;
-                logMovement('withdraw', -amount, next, note || 'Retiro de ganancia');
+                LEDGER.gananciaTotalReal = current - amount;
+                const cashDelta = deductCash ? -amount : 0;
+                if (deductCash) LEDGER.cajaUSDT = Number(LEDGER.cajaUSDT || 0) - amount;
+                logMovement('withdraw', -amount, cashDelta, note || 'Retiro de ganancia');
                 showToast(`Retirados ${amount.toFixed(2)} USDT.`);
             } else if (profitModalMode === 'adjust') {
                 const next = parseFloat(document.getElementById('profit-amount-input').value);
@@ -511,18 +571,60 @@
                 }
                 const delta = next - current;
                 LEDGER.gananciaTotalReal = next;
-                logMovement('adjust', delta, next, note || 'Ajuste manual de ganancia');
+                logMovement('adjust', delta, 0, note || 'Ajuste manual de ganancia');
                 showToast('Ganancia neta modificada.');
             } else {
                 if (current !== 0) {
+                    LEDGER.gananciaTotalReal = 0;
                     logMovement('reset', -current, 0, note || 'Cierre de lote / reinicio a 0');
                 }
-                LEDGER.gananciaTotalReal = 0;
                 saveLedger();
                 showToast('Ganancia neta reiniciada a 0.');
             }
 
             closeProfitModal();
+            renderInventory();
+        }
+
+        function openCashModal() {
+            setCashMode('deposit');
+            document.getElementById('cash-amount-input').value = '';
+            document.getElementById('cash-note-input').value = '';
+            const modal = document.getElementById('cash-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            lucide.createIcons();
+        }
+
+        function closeCashModal() {
+            const modal = document.getElementById('cash-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function setCashMode(mode) {
+            cashModalMode = mode;
+            document.getElementById('cm-mode-deposit').className = mode === 'deposit' ? "py-2 rounded-lg bg-white text-black" : "py-2 rounded-lg text-phantom-400";
+            document.getElementById('cm-mode-expense').className = mode === 'expense' ? "py-2 rounded-lg bg-white text-black" : "py-2 rounded-lg text-phantom-400";
+        }
+
+        function submitCashAction() {
+            const amount = parseFloat(document.getElementById('cash-amount-input').value);
+            const note = document.getElementById('cash-note-input').value.trim();
+            if (Number.isNaN(amount) || amount <= 0) {
+                alert('Ingresa un monto mayor a 0.');
+                return;
+            }
+            if (cashModalMode === 'deposit') {
+                LEDGER.cajaUSDT = Number(LEDGER.cajaUSDT || 0) + amount;
+                logMovement('cash_in', 0, amount, note || 'Fondeo de caja');
+                showToast(`+${amount.toFixed(2)} USDT en caja.`);
+            } else {
+                LEDGER.cajaUSDT = Number(LEDGER.cajaUSDT || 0) - amount;
+                logMovement('cash_out', 0, -amount, note || 'Gasto / compra en caja');
+                showToast(`-${amount.toFixed(2)} USDT en caja.`);
+            }
+            closeCashModal();
             renderInventory();
         }
 
@@ -576,8 +678,10 @@
             document.getElementById('stat-stock').textContent = totalStock;
             document.getElementById('stat-capital-stock').textContent = capitalStockUSDT.toFixed(2);
             document.getElementById('stat-inversion').textContent = Number(LEDGER.totalInversionReal || 0).toFixed(2);
+            document.getElementById('stat-cash').textContent = Number(LEDGER.cajaUSDT || 0).toFixed(2);
             document.getElementById('stat-profit').textContent = Number(LEDGER.gananciaTotalReal || 0).toFixed(2);
-            document.getElementById('stat-sales-usdt').textContent = `Ventas: ${Number(LEDGER.totalVentasReal || 0).toFixed(2)} USDT · Toca aquí`;
+            document.getElementById('stat-sales-total').textContent = Number(LEDGER.totalVentasReal || 0).toFixed(2);
+            document.getElementById('stat-sales-usdt').textContent = `Toca para retirar / ajustar`;
             document.getElementById('stat-retail-ves').textContent = `Bs. ${(retailUSD * BCV_RATE).toLocaleString('es-VE', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
             renderProfitMovements();
         }
@@ -588,7 +692,7 @@
 
             const meta = LEDGER.byProduct[p.id] || { lastUsdtSale: 0, lastProfit: 0, salesCount: 0 };
             const suggested = Number(p.priceUSD || 0).toFixed(2);
-            const raw = prompt(`¿Cuántos USDT compraste con la venta de "${p.name}"?`, meta.lastUsdtSale > 0 ? meta.lastUsdtSale : suggested);
+            const raw = prompt(`¿Cuántos USDT cobraste por la venta de "${p.name}"?`, meta.lastUsdtSale > 0 ? meta.lastUsdtSale : suggested);
             if (raw === null) return;
 
             const usdtSale = parseFloat(raw);
@@ -602,16 +706,17 @@
 
             LEDGER.totalVentasReal += usdtSale;
             LEDGER.gananciaTotalReal += profit;
+            LEDGER.cajaUSDT = Number(LEDGER.cajaUSDT || 0) + usdtSale;
             LEDGER.byProduct[p.id] = {
                 lastUsdtSale: usdtSale,
                 lastProfit: profit,
                 salesCount: (meta.salesCount || 0) + 1
             };
 
-            logMovement('sale', profit, LEDGER.gananciaTotalReal, `Venta: ${p.name} (${usdtSale.toFixed(2)} USDT)`);
+            logMovement('sale', profit, usdtSale, `Venta: ${p.name}`);
             renderInventory();
             renderAdminProducts();
-            showToast(`Venta registrada (${profit >= 0 ? '+' : ''}${profit.toFixed(2)} USDT). Recuerda sincronizar.`);
+            showToast(`Venta registrada (+${usdtSale.toFixed(2)} caja · ${profit >= 0 ? '+' : ''}${profit.toFixed(2)} ganancia).`);
         }
 
         function restockUnit(idx) {
@@ -634,14 +739,19 @@
                 return;
             }
 
+            const batchCost = qty * unitCost;
+            const fromCash = confirm(`¿Tomaste estos ${batchCost.toFixed(2)} USDT de Caja / Liquidez?\n\nAceptar = descontar de Caja\nCancelar = fondeo externo (no toca Caja)`);
+
             p.stock = (parseInt(p.stock, 10) || 0) + qty;
             p.costUSDT = unitCost;
-            LEDGER.totalInversionReal = Number(LEDGER.totalInversionReal || 0) + (qty * unitCost);
+            LEDGER.totalInversionReal = Number(LEDGER.totalInversionReal || 0) + batchCost;
+            const cashDelta = fromCash ? -batchCost : 0;
+            if (fromCash) LEDGER.cajaUSDT = Number(LEDGER.cajaUSDT || 0) - batchCost;
 
-            saveLedger();
+            logMovement('restock', 0, cashDelta, `Reposición: +${qty} ${p.name} (${batchCost.toFixed(2)} USDT)`);
             renderInventory();
             renderAdminProducts();
-            showToast(`+${qty} unidades añadidas (+${(qty * unitCost).toFixed(2)} USDT a Capital Invertido).`);
+            showToast(`+${qty} unidades añadidas.`);
         }
 
         function undoSale(idx) {
@@ -654,12 +764,14 @@
             }
 
             const revertedProfit = Number(meta.lastProfit || 0);
-            LEDGER.totalVentasReal = Math.max(0, LEDGER.totalVentasReal - (meta.lastUsdtSale || 0));
+            const revertedSale = Number(meta.lastUsdtSale || 0);
+            LEDGER.totalVentasReal = Math.max(0, LEDGER.totalVentasReal - revertedSale);
             LEDGER.gananciaTotalReal -= revertedProfit;
+            LEDGER.cajaUSDT = Number(LEDGER.cajaUSDT || 0) - revertedSale;
             p.stock = (parseInt(p.stock, 10) || 0) + 1;
             LEDGER.byProduct[p.id] = { lastUsdtSale: 0, lastProfit: 0, salesCount: Math.max(0, meta.salesCount - 1) };
 
-            logMovement('undo', -revertedProfit, LEDGER.gananciaTotalReal, `Deshacer venta: ${p.name}`);
+            logMovement('undo', -revertedProfit, -revertedSale, `Deshacer venta: ${p.name}`);
             renderInventory();
             renderAdminProducts();
             showToast('Venta revertida.');
@@ -698,6 +810,7 @@
                         LEDGER = {
                             ...LEDGER,
                             ...parsed.ledger,
+                            cajaUSDT: Number(parsed.ledger.cajaUSDT) || 0,
                             movements: Array.isArray(parsed.ledger.movements) ? parsed.ledger.movements : LEDGER.movements
                         };
                         saveLedger();
@@ -900,7 +1013,7 @@
         }
 
         function deleteProduct(idx) {
-            if (confirm('¿Eliminar este producto? (Tu Capital Invertido y Ganancia Neta no bajarán)')) {
+            if (confirm('¿Eliminar este producto? (Tu Capital Invertido, Caja y Ganancia Neta no bajarán)')) {
                 DATA.products.splice(idx, 1);
                 renderAdminProducts();
                 renderInventory();
