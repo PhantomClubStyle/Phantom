@@ -9,23 +9,5 @@
     "whatsappMessage": "¡Hola! Phantom Club Store 🦇⚡\nMe gustaría confirmar mi pedido:\n\n",
     "preorderMessage": "¡Hola! Phantom Club Store 🦇⚡\nMe interesa realizar una PREORDEN / RESERVA para el producto próximo:\n\n"
   },
-  "products": [
-    {
-      "id": 1798152263973,
-      "name": "Nuevo Producto",
-      "category": "crocs",
-      "subfilter": "exclusivas",
-      "priceUSD": 20,
-      "oldPriceUSD": 0,
-      "costUSDT": 10,
-      "stock": 1,
-      "sizes": [
-        "Única"
-      ],
-      "badge": "Disponible",
-      "imageUrl": "",
-      "videoUrl": "",
-      "description": ""
-    }
-  ]
+  "products": []
 }
